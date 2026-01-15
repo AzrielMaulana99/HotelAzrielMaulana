@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TanamanSegarAzriel - Toko Tanaman Online</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Arial', sans-serif; line-height: 1.6; color: #333; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        
+        /* Header */
+        header { background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: fixed; width: 100%; top: 0; z-index: 1000; }
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; }
+        .logo { font-size: 1.8rem; font-weight: bold; color: #2e7d32; }
+        .nav-links { display: flex; list-style: none; gap: 2rem; }
+        .nav-links a { text-decoration: none; color: #333; font-weight: 500; cursor: pointer; transition: color 0.3s; }
+        .nav-links a:hover, .nav-links a.active { color: #2e7d32; }
+        
+        /* Sections */
+        section { padding: 120px 0 80px; min-height: 100vh; }
+        .hero { background: linear-gradient(135deg, #2e7d32 0%, #4caf50 100%); color: white; text-align: center; }
+        .hero h1 { font-size: 3.5rem; margin-bottom: 1rem; }
+        .hero p { font-size: 1.3rem; margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto; }
+        .cta-btn { background: #ffeb3b; color: #2e7d32; padding: 1rem 2rem; border: none; border-radius: 50px; font-size: 1.2rem; font-weight: bold; cursor: pointer; text-decoration: none; transition: transform 0.3s; display: inline-block; }
+        .cta-btn:hover { transform: scale(1.05); }
+        
+        .shop { background: #f1f8e9; }
+        .shop h2 { text-align: center; font-size: 2.5rem; color: #2e7d32; margin-bottom: 3rem; }
+        
+        /* Filter */
+        .filters { background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); margin-bottom: 2rem; }
+        .filter-buttons { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+        .filter-btn { padding: 0.7rem 1.5rem; border: 2px solid #4caf50; background: none; color: #2e7d32; border-radius: 25px; cursor: pointer; transition: all 0.3s; font-weight: 500; }
+        .filter-btn.active, .filter-btn:hover { background: #4caf50; color: white; }
+        
+        /* Products */
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
+        .product { background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1); transition: transform 0.3s; opacity: 1; }
+        .product.hidden { display: none; }
+        .product:hover { transform: translateY(-10px); }
+        .product img { width: 100%; height: 250px; object-fit: cover; }
+        .product-info { padding: 1.5rem; }
+        .product h3 { font-size: 1.4rem; color: #2e7d32; margin-bottom: 0.5rem; }
+        .product p { color: #666; margin-bottom: 1rem; font-size: 0.95rem; }
+        .price { font-size: 1.6rem; font-weight: bold; color: #4caf50; margin-bottom: 1rem; }
+        .buy-btn { background: #4caf50; color: white; padding: 1rem; border: none; border-radius: 25px; cursor: pointer; width: 100%; font-weight: bold; font-size: 1rem; transition: background 0.3s; }
+        .buy-btn:hover { background: #388e3c; }
+        
+        /* Features */
+        .features { background: #fff; }
+        .features h2 { text-align: center; font-size: 2.5rem; color: #2e7d32; margin-bottom: 3rem; }
+        .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .feature { text-align: center; padding: 2rem; background: #f8f9fa; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); }
+        .feature i { font-size: 3rem; color: #4caf50; margin-bottom: 1rem; display: block; }
+        
+        footer { background: #2e7d32; color: white; text-align: center; padding: 2rem 0; }
+        
+        /* Animations */
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .product { animation: fadeIn 0.5s ease-out; }
+        
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 2.5rem; }
+            .filter-buttons { flex-direction: column; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">🌿 TanamanSegarAzriel</div>
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-link active">🏠 Home</a></li>
+                <li><a href="#shop" class="nav-link">🛒 Toko</a></li>
+                <li><a href="#features" class="nav-link">⭐ Keunggulan</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>Tanaman Segar ke Rumah Anda</h1>
+            <p>200+ jenis tanaman hias indoor & outdoor. Garansi hidup 100%, pengiriman aman nasional.</p>
+            <a href="#shop" class="cta-btn">🛒 Lihat Katalog Lengkap</a>
+        </div>
+    </section>
+    
+    <section id="shop" class="shop">
+        <div class="container">
+            <h2>Katalog Tanaman Terpopuler</h2>
+            <div class="filters">
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="semua">Semua</button>
+                    <button class="filter-btn" data-filter="indoor">Indoor</button>
+                    <button class="filter-btn" data-filter="outdoor">Outdoor</button>
+                    <button class="filter-btn" data-filter="murah">Rp 50rb - 100rb</button>
+                </div>
+            </div>
+            <div class="products-grid">
+                <div class="product" data-category="indoor">
+                    <img src="images/monstera.webp" alt="Monstera">
+                    <div class="product-info">
+                        <h3>Monstera Deliciosa</h3>
+                        <p>Tropis elegan untuk ruang tamu. Purifier udara.</p>
+                        <div class="price">Rp 150.000</div>
+                        <button class="buy-btn">🛒 Beli Sekarang</button>
+                    </div>
+                </div>
+                <div class="product" data-category="indoor murah">
+                    <img src="images/pothos golden.jpeg" alt="Pothos">
+                    <div class="product-info">
+                        <h3>Pothos Golden</h3>
+                        <p>Gantung mudah dirawat, tahan gelap.</p>
+                        <div class="price">Rp 75.000</div>
+                        <button class="buy-btn">🛒 Beli Sekarang</button>
+                    </div>
+                </div>
+                <div class="product" data-category="outdoor">
+                    <img src="images/aglonema red.jpeg" alt="Aglonema">
+                    <div class="product-info">
+                        <h3>Aglonema Red</h3>
+                        <p>Tanaman outdoor tahan panas & hujan.</p>
+                        <div class="price">Rp 120.000</div>
+                        <button class="buy-btn">🛒 Beli Sekarang</button>
+                    </div>
+                </div>
+                <div class="product" data-category="outdoor murah">
+                    <img src="images/sukulen.jpg" alt="Sukulen">
+                    <div class="product-info">
+                        <h3>Assorted Sukulen</h3>
+                        <p>Mini lucu untuk taman rock.</p>
+                        <div class="price">Rp 50.000</div>
+                        <button class="buy-btn">🛒 Beli Sekarang</button>
+                    </div>
+                </div>
+                <div class="product" data-category="indoor">
+                    <img src="images/Snake plant.jpg" alt="Snake Plant">
+                    <div class="product-info">
+                        <h3>Snake Plant</h3>
+                        <p>Tanaman tidur nyenyak, tahan kekeringan.</p>
+                        <div class="price">Rp 120.000</div>
+                        <button class="buy-btn">🛒 Beli Sekarang</button>
+                    </div>
+                </div>
+                <div class="product" data-category="indoor murah">
+                    <img src="images/How-To-Care-For-Peace-Lily-Plants.jpg" alt="Peace Lily">
+                    <div class="product-info">
+                        <h3>Peace Lily</h3>
+                        <p>Bunga putih elegan, purifier udara.</p>
+                        <div class="price">Rp 100.000</div>
+                        <button class="buy-btn">🛒 Beli Sekarang</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="features" class="features">
+        <div class="container">
+            <h2>Mengapa Pilih TanamanSegar?</h2>
+            <div class="feature-grid">
+                <div class="feature">
+                    <i>🌱</i>
+                    <h3>100% Sehat</h3>
+                    <p>Langsung dari greenhouse premium.</p>
+                </div>
+                <div class="feature">
+                    <i>🚚</i>
+                    <h3>Packing Anti Jatuh</h3>
+                    <p>Gelombang khusus + box kokoh.</p>
+                </div>
+                <div class="feature">
+                    <i>✅</i>
+                    <h3>Ganti Jika Layu</h3>
+                    <p>7 hari garansi hidup penuh.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 TanamanSegar.id | <a href="https://wa.me/6286288888888" style="color:#ffeb3b;">WA: 0888-888-888</a> | 200+ variant tanaman</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll navigation
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const target = document.querySelector(link.getAttribute('href'));
+                target.scrollIntoView({ behavior: 'smooth' });
+                
+                // Update active nav
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+            });
+        });
+
+        // Filter functionality
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const products = document.querySelectorAll('.product');
+        
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                const filterValue = btn.getAttribute('data-filter');
+                products.forEach(product => {
+                    if (filterValue === 'semua' || product.dataset.category.includes(filterValue)) {
+                        product.classList.remove('hidden');
+                        product.style.animation = 'fadeIn 0.5s';
+                    } else {
+                        product.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        // Buy button - WhatsApp integration
+        document.querySelectorAll('.buy-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const productName = btn.closest('.product').querySelector('h3').textContent;
+                const message = `Halo! Saya mau pesan ${productName}. Berapa stoknya?`;
+                window.open(`https://wa.me/62888888888?text=${encodeURIComponent(message)}`, '_blank');
+            });
+        });
+    </script>
+</body>
+</html>

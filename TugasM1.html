@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Data Hotel Mewah</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f4f7f8;
+    color: #333;
+    margin: 0;
+    padding: 20px;
+  }
+  h1, h2 {
+    text-align: center;
+    color: #004d40;
+    margin-bottom: 20px;
+  }
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 15px;
+    background: white;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  th, td {
+    padding: 15px 20px;
+    text-align: center;
+    vertical-align: middle;
+  }
+  th {
+    background-color: #00796b;
+    color: #fff;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+  tbody tr {
+    border-radius: 12px;
+    transition: transform 0.3s ease;
+  }
+  tbody tr:hover {
+    background: #e0f2f1;
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,117,111,0.3);
+  }
+  img.room-img {
+    width: 120px;
+    height: 80px;
+    border-radius: 8px;
+    object-fit: cover;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  }
+  caption {
+    font-size: 28px;
+    font-weight: 700;
+    margin: 20px 0;
+    color: #004d40;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>Data Kamar</h1>
+<table>
+  <caption>Kamar Hotel</caption>
+  <thead>
+    <tr>
+      <th>ID Kamar</th>
+      <th>Gambar</th>
+      <th>Jenis Kamar</th>
+      <th>Harga</th>
+      <th>Fasilitas</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>KM001</td>
+      <td><img src="https://images.unsplash.com/photo-1560448070-2dcd2d0a2d92?auto=format&fit=crop&w=400&q=80" alt="Kamar Deluxe" class="room-img" /></td>
+      <td>Deluxe</td>
+      <td>Rp 1.200.000</td>
+      <td>AC, TV, Wifi, Balkon</td>
+    </tr>
+    <tr>
+      <td>KM002</td>
+      <td><img src="https://images.unsplash.com/photo-1501117716987-c8e71a13a9b5?auto=format&fit=crop&w=400&q=80" alt="Kamar Standar" class="room-img" /></td>
+      <td>Standar</td>
+      <td>Rp 700.000</td>
+      <td>TV, Wifi</td>
+    </tr>
+    <tr>
+      <td>KM003</td>
+      <td><img src="https://images.unsplash.com/photo-1501183638714-8239f7aeea09?auto=format&fit=crop&w=400&q=80" alt="Kamar Suite" class="room-img" /></td>
+      <td>Suite</td>
+      <td>Rp 2.000.000</td>
+      <td>AC, TV, Wifi, Jacuzzi, Lemari</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>Fasilitas</h2>
+<table>
+  <caption>Fasilitas Hotel</caption>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Nama</th>
+      <th>Fasilitas</th>
+      <th>Harga Weekend</th>
+      <th>Harga Weekday</th>
+      <th>Kuota</th>
+      <th>Jam Buka</th>
+      <th>Jam Tutup</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>F001</td>
+      <td>Kolam Renang</td>
+      <td>Renang Dewasa & Anak</td>
+      <td>Rp 150.000</td>
+      <td>Rp 100.000</td>
+      <td>50 Orang</td>
+      <td>08:00</td>
+      <td>20:00</td>
+    </tr>
+    <tr>
+      <td>F002</td>
+      <td>Gym</td>
+      <td>Peralatan Fitness Lengkap</td>
+      <td>Rp 100.000</td>
+      <td>Rp 70.000</td>
+      <td>30 Orang</td>
+      <td>06:00</td>
+      <td>22:00</td>
+    </tr>
+    <tr>
+      <td>F003</td>
+      <td>Spa & Sauna</td>
+      <td>Relaksasi dan Perawatan Tubuh</td>
+      <td>Rp 200.000</td>
+      <td>Rp 150.000</td>
+      <td>20 Orang</td>
+      <td>09:00</td>
+      <td>21:00</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>Data Pemesanan</h2>
+<table>
+  <caption>Data Pemesanan Hotel</caption>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Tanggal Pesan</th>
+      <th>Pemesan</th>
+      <th>Jenis Kamar</th>
+      <th>Check In</th>
+      <th>Check Out</th>
+      <th>Fasilitas (Ya/Tidak)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>PS001</td>
+      <td>2025-11-01</td>
+      <td>Azriel Maulana</td>
+      <td>Suite</td>
+      <td>2025-11-10</td>
+      <td>2025-11-15</td>
+      <td>Ya</td>
+    </tr>
+    <tr>
+      <td>PS002</td>
+      <td>2025-11-02</td>
+      <td>Rina Kusuma</td>
+      <td>Deluxe</td>
+      <td>2025-11-05</td>
+      <td>2025-11-07</td>
+      <td>Tidak</td>
+    </tr>
+    <tr>
+      <td>PS003</td>
+      <td>2025-11-03</td>
+      <td>Joko Santoso</td>
+      <td>Standar</td>
+      <td>2025-11-08</td>
+      <td>2025-11-12</td>
+      <td>Ya</td>
+    </tr>
+  </tbody>
+</table>
+
+</div>
+</body>
+</html>

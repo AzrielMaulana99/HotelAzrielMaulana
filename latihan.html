@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Website Sederhana dengan CSS Internal</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 50px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>Selamat datang di Website Saya</h1>
+  <button id="klikSaya">Klik Aku!</button>
+  <p id="pesan"></p>
+
+  <script>
+    document.getElementById("klikSaya").addEventListener("click", function() {
+      document.getElementById("pesan").textContent = "Tombol sudah diklik!";
+    });
+  </script>
+</body>
+</html>

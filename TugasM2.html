@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservasi Hotel - Uniku Serenity</title>
+    <style>
+        /* Gaya Global */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px 0;
+            background-color: #f0f0f0; /* Latar belakang abu-abu muda */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 400px; /* Lebar maksimal seperti tampilan di ponsel */
+            margin-bottom: 20px;
+            background-color: #fff;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+        }
+
+        /* Gaya Header Langkah */
+        .step-header {
+            background-color: #ffdf6a; /* Warna kuning utama */
+            padding: 15px;
+            text-align: center;
+            border-top-left-radius: 8px;
+            border-top-right-radius: 8px;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        /* Gaya Konten */
+        .content {
+            padding: 15px;
+        }
+
+        /* Gaya Card Kamar */
+        .room-card-container {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .room-card {
+            flex: 1;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .room-card img {
+            width: 100%;
+            height: auto;
+            border-radius: 4px;
+            margin-bottom: 5px;
+        }
+
+        .price {
+            font-weight: bold;
+            color: #333;
+            margin: 5px 0;
+        }
+
+        .button-yellow {
+            background-color: #ffc107; /* Kuning tombol */
+            color: #333;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        /* Gaya Form Harga */
+        .price-option {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            padding: 10px;
+            border: 1px solid #ffdf6a;
+            border-radius: 4px;
+        }
+        
+        .price-details {
+            display: flex;
+            flex-direction: column;
+            text-align: right;
+        }
+
+        /* Gaya Input Form */
+        input[type="text"], input[type="email"], select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .icon-text {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.9em;
+            margin-bottom: 8px;
+            color: #007bff; /* Warna biru untuk tautan/informasi */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="step-header">Langkah 1 dari 3<br>Pilih Kamar</div>
+        <div class="content">
+            <p><strong>Masa inap Anda di Uniku Serenity Hotel mencakup:</strong></p>
+            <input type="checkbox" checked> Restoran dalam hotel<br>
+            <input type="checkbox"> Kolam renang dengan<br>
+            <input type="checkbox"> Pusat kebugaran
+            
+            <div style="margin-top: 15px; display: flex; gap: 10px;">
+                <button class="button-yellow" style="width: auto;">Harga Khusus</button>
+                <input type="checkbox"> Gunakan Poin
+                <select><option>Mata Uang</option></select>
+            </div>
+            <input type="checkbox" style="margin-top: 10px;"> Bandingkan 2 kamar
+            
+            <hr style="margin: 15px 0;">
+
+            <div class="room-card-container">
+                <div class="room-card">
+                    <p style="font-size: 0.9em; margin: 0;">2 Tempat tidur</p>
+                    <img src="https://via.placeholder.com/150x100?text=Kamar+Deluxe" alt="Kamar Deluxe">
+                    <p style="font-weight: bold;">Kamar Deluxe dengan Tempat Tidur King</p>
+                    <p class="price">Rp. 1.861.200</p>
+                    <button class="button-yellow">Pesan</button>
+                </div>
+                <div class="room-card">
+                    <p style="font-size: 0.9em; margin: 0;">2 Tempat tidur</p>
+                    <img src="https://via.placeholder.com/150x100?text=Kamar+Executive" alt="Kamar Executive">
+                    <p style="font-weight: bold;">Kamar Executive dengan Pemandangan Alam</p>
+                    <p class="price">Rp. 1.964.200</p>
+                    <button class="button-yellow">Pesan</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="step-header">Langkah 2 dari 3<br>Pilih Harga</div>
+        <div class="content">
+            <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                <input type="checkbox" checked> Fitur
+                <input type="checkbox"> Gunakan U
+                <select><option>Mata Uang</option></select>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; font-size: 0.9em; margin-bottom: 5px;">
+                <span>Lama Menginap</span>
+                <span>Hari/Minggu/Bulan</span>
+            </div>
+            
+            <hr style="margin: 5px 0 15px 0;">
+
+            <p style="font-weight: bold; margin: 0 0 10px 0;">Harga Terbaik yang tersedia</p>
+            <div class="price-option">
+                <div>Rp *1.980.000*</div>
+                <div class="price-details">
+                    <span style="color: gray; text-decoration: line-through;">Rp 1.861.200</span>
+                    <button class="button-yellow" style="width: auto; padding: 5px 10px; margin-top: 5px;">Pilih</button>
+                </div>
+            </div>
+
+            <p style="font-weight: bold; margin: 15px 0 10px 0;">Diskon Member</p>
+            <div class="price-option">
+                <div>Rp *2.200.000*<br><span style="font-size: 0.8em; color: gray;">Detail harga</span></div>
+                <div class="price-details">
+                    <span style="color: red;">Diskon Member</span>
+                    <span style="font-weight: bold;">Rp 2.081.200</span>
+                    <button class="button-yellow" style="width: auto; padding: 5px 10px; margin-top: 5px;">Pilih</button>
+                </div>
+            </div>
+
+             <p style="font-weight: bold; margin: 15px 0 10px 0;">Termasuk Sarapan</p>
+            <div class="price-option">
+                <div>Rp *2.200.000*<br><span style="font-size: 0.8em; color: gray;">Detail harga</span></div>
+                <div class="price-details">
+                    <span style="color: red;">Diskon Member</span>
+                    <span style="font-weight: bold;">Rp 2.081.200</span>
+                    <button class="button-yellow" style="width: auto; padding: 5px 10px; margin-top: 5px;">Pilih</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="step-header">Langkah 3 dari 3<br>Detail Pembayaran</div>
+        <div class="content">
+            <p style="font-weight: bold; font-size: 1.1em; margin: 0;">Kamar Deluxe dengan Tempat Tidur King</p>
+            <p class="price" style="color: #ffc107;">Rp. 2.081.200 <span style="font-weight: normal; color: #333;">termasuk Sarapan dan Pajak</span></p>
+
+            <hr style="margin: 15px 0;">
+
+            <form>
+                <p style="font-weight: bold;">Pembayaran</p>
+                <div class="form-group"><input type="text" placeholder="Nomor Kartu"></div>
+                <div style="display: flex; gap: 10px;">
+                    <select><option>Bulan</option></select>
+                    <select><option>Tahun</option></select>
+                </div>
+                <div class="form-group"><input type="text" placeholder="Nama Depan"></div>
+                <div class="form-group"><input type="text" placeholder="Nama Belakang"></div>
+                <div class="form-group"><input type="email" placeholder="Email"></div>
+
+                <hr style="margin: 20px 0;">
+
+                <p style="font-weight: bold;">Telpon</p>
+                <div class="form-group"><input type="text" placeholder="Negara/Wilayah"></div>
+
+                <p style="font-weight: bold;">Alamat</p>
+                <div class="form-group"><input type="text" placeholder="Alamat 1"></div>
+                <div class="form-group"><input type="text" placeholder="Alamat 2 (opsional)"></div>
+                <div class="form-group"><input type="text" placeholder="Kota"></div>
+                
+                <p class="icon-text">Tambahkan Nama Tamu</p>
+
+                <hr style="margin: 20px 0;">
+                
+                <p class="icon-text">Dapatkan Tarif Harga Terbaik Kami</p>
+                <p class="icon-text">Bergabung Dengan Kami (gratis)</p>
+                <p class="icon-text">Syarat dan Ketentuan</p>
+
+                <hr style="margin: 20px 0;">
+
+                <p style="font-weight: bold; margin-bottom: 5px;">Permintaan Khusus</p>
+                <p style="font-size: 0.9em; margin-bottom: 10px;">Berpergian dengan Hewan Peliharaan, Hewan Perburuan, dll</p>
+                <p class="icon-text">Tambahkan Permintaan Khusus Lainnya</p>
+
+                <hr style="margin: 20px 0;">
+                
+                <p class="icon-text">Kebijakan Jaminan dan Keamanan</p>
+                <p class="icon-text">Persetujuan dan Privasi</p>
+
+                <p style="font-size: 0.8em; margin: 15px 0;">
+                    Dengan memilih *"Pesan Reservasi", saya menyetujui <span style="color: #007bff;">Ketentuan Penggunaan</span>, <span style="color: #007bff;">Syarat dan Ketentuan</span>, dan menyetujui bahwa **Hotel Uniku Serenity* dan *Mitra Resmi* dapat menggunakan informasi yang saya berikan dan menindaklanjuti informasi saya sebagaimana ditetapkan <span style="color: #007bff; font-weight: bold;">Pernyataan Privasi Global</span>.
+                </p>
+
+                <button class="button-yellow" style="background-color: #ffc107; font-size: 1.2em; padding: 12px; width: 100%;">Reservasi Pemesanan</button>
+            </form>
+        </div>
+    </div>
+    
+</body>
+</html>

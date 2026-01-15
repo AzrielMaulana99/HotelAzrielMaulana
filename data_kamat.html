@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tambah Data Kamar</title>
+    <style>
+        /* Salin semua CSS dari index.html di sini atau tautkan ke style.css */
+        header {
+            background-color: #f9b200;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-direction: row;
+            flex-wrap: wrap;
+        }
+
+        header img {
+            height: 50px;
+        }
+
+        nav {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #1a2e00;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: white;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: 1px solid #1a2e00;
+            padding: 5px 10px;
+            color: #1a2e00;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        main {
+            padding: 30px;
+            text-align: center;
+        }
+
+        footer {
+            text-align: center;
+            background-color: #1a2e00;
+            color: white;
+            padding: 10px;
+            margin-top: 40px;
+        }
+
+        /* Styling Form */
+        .form-container {
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            text-align: left; /* Sesuaikan text-align untuk form */
+            background-color: #fff3bd;
+        }
+        .form-container label, .form-container input, .form-container button {
+            display: block;
+            width: 100%;
+            margin-bottom: 10px;
+        }
+        .form-container input {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .form-container button[type="submit"] {
+            background-color: #1a2e00;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        .form-container button[type="submit"]:hover {
+            background-color: #f9b200;
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .nav_show {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <img src="https://media.neliti.com/media/organisations/logo-440-universitas-kuningan.png" alt="Logo UNIKU">
+        <button class="menu-toggle">≡ Menu/Button</button>
+        <nav>
+            <a href="pemesanan.html">Pemesanan</a>
+            <a href="data-kamar.html">Data Kamar</a>
+            <a href="data-fasilitas.html">Data Fasilitas</a>
+            <a href="login-admin.html">Login Admin</a>
+            <a href="login-resepsionis.html">Login Resepsionis</a>
+            <a href="login-member.html">Login Member</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Manajemen Data Kamar</h2>
+        <div class="form-container">
+            <h3>Form Tambah Data Kamar</h3>
+            <form id="kamarForm">
+                <label for="jenis_kamar">Jenis Kamar:</label>
+                <input type="text" id="jenis_kamar" name="jenis_kamar" required>
+
+                <label for="harga">Harga per Malam (IDR):</label>
+                <input type="number" id="harga" name="harga" min="100000" required>
+
+                <label for="stok">Stok Kamar:</label>
+                <input type="number" id="stok" name="stok" min="1" required>
+
+                <button type="submit">Simpan Data Kamar</button>
+                <p id="kamarError" style="color: red; margin-top: 10px;"></p>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        &copy; 2025 UNIKU Serenity Resort | Semua Hak Dilindungi
+    </footer>
+
+    <script>
+        const menuToggle = document.querySelector('.menu-toggle');
+        const nav = document.querySelector('nav');
+
+        menuToggle.addEventListener('click', () => {
+            nav.classList.toggle('nav_show');
+        });
+
+        // VALIDASI JAVASCRIPT
+        const kamarForm = document.getElementById('kamarForm');
+        const kamarError = document.getElementById('kamarError');
+
+        kamarForm.addEventListener('submit', function(event) {
+            event.preventDefault(); 
+            kamarError.textContent = ''; 
+            let isValid = true;
+            
+            const jenisKamar = document.getElementById('jenis_kamar').value.trim();
+            const harga = document.getElementById('harga').value;
+            const stok = document.getElementById('stok').value;
+
+            // Validasi Jenis Kamar (minimal 3 karakter)
+            if (jenisKamar.length < 3) {
+                kamarError.textContent = 'Jenis Kamar harus diisi minimal 3 karakter.';
+                isValid = false;
+            } 
+            // Validasi Harga (angka positif dan minimal 100000)
+            else if (parseInt(harga) < 100000) {
+                kamarError.textContent = 'Harga minimal adalah IDR 100.000.';
+                isValid = false;
+            } 
+            // Validasi Stok (angka positif dan minimal 1)
+            else if (parseInt(stok) < 1) {
+                kamarError.textContent = 'Stok kamar minimal adalah 1.';
+                isValid = false;
+            }
+
+            if (isValid) {
+                alert('Data Kamar berhasil ditambahkan/diperbarui! (Simulasi pengiriman data)');
+                kamarForm.reset();
+            }
+        });
+    </script>
+</body>
+</html>

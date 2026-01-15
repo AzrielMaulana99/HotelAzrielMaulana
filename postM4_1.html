@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perhitungan Gaji</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+        td {
+            padding: 8px;
+        }
+        input[type="text"] {
+            width: 150px;
+            padding: 5px;
+            box-sizing: border-box;
+        }
+        input[type="button"], input[type="reset"] {
+            padding: 8px 15px;
+            margin-right: 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>PERHITUNGAN GAJI</h1>
+    <form name="formT">
+        <table>
+            <tr>
+                <td>Golongan</td>
+                <td>:</td>
+                <td>
+                    <select name="gol">
+                        <option value="I">I</option>
+                        <option value="II">II</option>
+                        <option value="III">III</option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td>Jumlah Anak</td>
+                <td>:</td>
+                <td>
+                    <input type="text" name="anak" size="10" maxlength="10">
+                </td>
+            </tr>
+            <tr>
+                <td colspan="3">
+                    <input type="button" name="hiturg" value="Hitung" onClick="Hit()">
+                    <input type="reset" name="Bataf" value="Cancel">
+                </td>
+            </tr>
+            <tr>
+                <td>Gaji Pokok</td>
+                <td>:</td>
+                <td>
+                    <input type="text" name="gapok" readonly>
+                </td>
+            </tr>
+            <tr>
+                <td>Tunjangan</td>
+                <td>:</td>
+                <td>
+                    <input type="text" name="tunjangan" readonly>
+                </td>
+            </tr>
+            <tr>
+                <td>Gaji Bersih</td>
+                <td>:</td>
+                <td>
+                    <input type="text" name="gaji" readonly>
+                </td>
+            </tr>
+        </table>
+    </form>
+
+    <script>
+        function Hit() {
+            // Ambil nilai dari input form
+            const golongan = document.formT.gol.value;
+            const jumlahAnak = parseInt(document.formT.anak.value) || 0; // Pastikan berupa angka, default 0
+
+            let gajiPokok = 0;
+            let persenTunjangan = 0;
+
+            // Logika penetapan Gaji Pokok dan Persen Tunjangan berdasarkan Golongan
+            switch (golongan) {
+                case 'I':
+                    gajiPokok = 250000;
+                    persenTunjangan = 0.05; // 5%
+                    break;
+                case 'II':
+                    gajiPokok = 300000;
+                    persenTunjangan = 0.10; // 10%
+                    break;
+                case 'III':
+                    gajiPokok = 350000;
+                    persenTunjangan = 0.15; // 15%
+                    break;
+                default:
+                    alert("Golongan tidak valid!");
+                    return; // Hentikan fungsi jika golongan tidak valid
+            }
+
+            // Rumus perhitungan
+            // Tunjangan = (jumlah anak * Gaji Pokok) * Persen Tunjangan
+            const tunjangan = (jumlahAnak * gajiPokok) * persenTunjangan;
+            
+            // Gaji Bersih = Gaji Pokok + Tunjangan
+            const gajiBersih = gajiPokok + tunjangan;
+
+            // Tampilkan hasil ke input form
+            document.formT.gapok.value = gajiPokok.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,'); // Format angka
+            document.formT.tunjangan.value = tunjangan.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,'); // Format angka
+            document.formT.gaji.value = gajiBersih.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,'); // Format angka
+        }
+    </script>
+
+    <h2>Syarat :</h2>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Golongan</th>
+                <th>Gaji Pokok</th>
+                <th>Persen Tunjangan</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>I</td>
+                <td>250000</td>
+                <td>5%</td>
+            </tr>
+            <tr>
+                <td>II</td>
+                <td>300000</td>
+                <td>10%</td>
+            </tr>
+            <tr>
+                <td>III</td>
+                <td>350000</td>
+                <td>15%</td>
+            </tr>
+        </tbody>
+    </table>
+    
+    <h3>Rumus Perhitungan:</h3>
+    <p>Tunjangan = ( jumlah anak * Gaji Pokok ) * Persen Tunjangan</p>
+    <p>Gaji Bersih = Gaji Pokok + Tunjangan</p>
+
+</body>
+</html>

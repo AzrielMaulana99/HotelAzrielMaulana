@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tambah Data Fasilitas</title>
+    <style>
+        /* Salin semua CSS dari index.html di sini atau tautkan ke style.css */
+        header {
+            background-color: #f9b200;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-direction: row;
+            flex-wrap: wrap;
+        }
+
+        header img {
+            height: 50px;
+        }
+
+        nav {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #1a2e00;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: white;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: 1px solid #1a2e00;
+            padding: 5px 10px;
+            color: #1a2e00;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        main {
+            padding: 30px;
+            text-align: center;
+        }
+
+        footer {
+            text-align: center;
+            background-color: #1a2e00;
+            color: white;
+            padding: 10px;
+            margin-top: 40px;
+        }
+
+        /* Styling Form */
+        .form-container {
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            text-align: left; /* Sesuaikan text-align untuk form */
+            background-color: #fff3bd;
+        }
+        .form-container label, .form-container input, .form-container textarea, .form-container select, .form-container button {
+            display: block;
+            width: 100%;
+            margin-bottom: 10px;
+        }
+        .form-container input, .form-container textarea, .form-container select {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .form-container button[type="submit"] {
+            background-color: #1a2e00;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        .form-container button[type="submit"]:hover {
+            background-color: #f9b200;
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .nav_show {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <img src="https://media.neliti.com/media/organisations/logo-440-universitas-kuningan.png" alt="Logo UNIKU">
+        <button class="menu-toggle">≡ Menu/Button</button>
+        <nav>
+            <a href="pemesanan.html">Pemesanan</a>
+            <a href="data-kamar.html">Data Kamar</a>
+            <a href="data-fasilitas.html">Data Fasilitas</a>
+            <a href="login-admin.html">Login Admin</a>
+            <a href="login-resepsionis.html">Login Resepsionis</a>
+            <a href="login-member.html">Login Member</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Manajemen Data Fasilitas Hotel</h2>
+        <div class="form-container">
+            <h3>Form Tambah Data Fasilitas</h3>
+            <form id="fasilitasForm">
+                <label for="nama_fasilitas">Nama Fasilitas:</label>
+                <input type="text" id="nama_fasilitas" name="nama_fasilitas" required>
+
+                <label for="deskripsi">Deskripsi:</label>
+                <textarea id="deskripsi" name="deskripsi" rows="4" required></textarea>
+
+                <label for="kategori">Kategori:</label>
+                <select id="kategori" name="kategori" required>
+                    <option value="">-- Pilih Kategori --</option>
+                    <option value="umum">Umum (Kolam, Gym)</option>
+                    <option value="kamar">Dalam Kamar</option>
+                    <option value="layanan">Layanan (Spa, Laundry)</option>
+                </select>
+
+                <button type="submit">Simpan Data Fasilitas</button>
+                <p id="fasilitasError" style="color: red; margin-top: 10px;"></p>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        &copy; 2025 UNIKU Serenity Resort | Semua Hak Dilindungi
+    </footer>
+
+    <script>
+        const menuToggle = document.querySelector('.menu-toggle');
+        const nav = document.querySelector('nav');
+
+        menuToggle.addEventListener('click', () => {
+            nav.classList.toggle('nav_show');
+        });
+        
+        // VALIDASI JAVASCRIPT
+        const fasilitasForm = document.getElementById('fasilitasForm');
+        const fasilitasError = document.getElementById('fasilitasError');
+
+        fasilitasForm.addEventListener('submit', function(event) {
+            event.preventDefault(); 
+            fasilitasError.textContent = ''; 
+            let isValid = true;
+
+            const namaFasilitas = document.getElementById('nama_fasilitas').value.trim();
+            const deskripsi = document.getElementById('deskripsi').value.trim();
+            const kategori = document.getElementById('kategori').value;
+
+            // Validasi Nama Fasilitas (minimal 5 karakter)
+            if (namaFasilitas.length < 5) {
+                fasilitasError.textContent = 'Nama Fasilitas harus diisi minimal 5 karakter.';
+                isValid = false;
+            } 
+            // Validasi Deskripsi (minimal 10 karakter)
+            else if (deskripsi.length < 10) {
+                fasilitasError.textContent = 'Deskripsi harus diisi minimal 10 karakter.';
+                isValid = false;
+            } 
+            // Validasi Kategori (tidak boleh kosong/default)
+            else if (kategori === "") {
+                fasilitasError.textContent = 'Kategori fasilitas harus dipilih.';
+                isValid = false;
+            }
+
+            if (isValid) {
+                alert('Data Fasilitas berhasil ditambahkan/diperbarui! (Simulasi pengiriman data)');
+                fasilitasForm.reset();
+            }
+        });
+    </script>
+</body>
+</html>

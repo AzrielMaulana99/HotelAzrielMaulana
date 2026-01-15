@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perhitungan Penjualan dan Nota</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            display: flex;
+            gap: 50px;
+        }
+        .container {
+            display: flex;
+            gap: 20px;
+        }
+        .form-section, .nota-section {
+            border: 1px solid #ccc;
+            padding: 15px;
+            border-radius: 5px;
+            min-width: 350px;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+        td {
+            padding: 5px 0;
+        }
+        input[type="text"], select {
+            width: 150px;
+            padding: 5px;
+            box-sizing: border-box;
+        }
+        .data-table th, .data-table td {
+            border: 1px solid black;
+            padding: 5px;
+            text-align: center;
+        }
+        h2 {
+            text-align: center;
+        }
+        #nota-output {
+            margin-top: 20px;
+            padding: 10px;
+            border: 1px dashed #000;
+            white-space: pre-wrap;
+            font-family: monospace;
+            display: none; /* Sembunyikan secara default */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="form-section">
+        <h2>Data Penjualan Barang</h2>
+        <form name="formJual">
+            <table>
+                <tr>
+                    <td>Kode</td>
+                    <td>:</td>
+                    <td>
+                        <select name="kode" onchange="hitungSemua()">
+                            <option value="">--Pilih Salah Satu--</option>
+                            <option value="B001">B001</option>
+                            <option value="B002">B002</option>
+                            <option value="B003">B003</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Jumlah Beli</td>
+                    <td>:</td>
+                    <td>
+                        <input type="text" name="jumlahBeli" value="0" oninput="hitungSemua()">
+                    </td>
+                </tr>
+                <tr>
+                    <td>Nama Barang</td>
+                    <td>:</td>
+                    <td>
+                        <input type="text" name="namaBarang" readonly>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Harga</td>
+                    <td>:</td>
+                    <td>
+                        <input type="text" name="harga" readonly>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Jumlah Bayar</td>
+                    <td>:</td>
+                    <td>
+                        <input type="text" name="jumlahBayar" value="0" readonly>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Potongan</td>
+                    <td>:</td>
+                    <td>
+                        <input type="text" name="persenPotongan" size="2" readonly style="width: 50px;">
+                        %
+                        <input type="text" name="nilaiPotongan" readonly style="width: 100px;">
+                    </td>
+                </tr>
+                <tr>
+                    <td>Total Bayar</td>
+                    <td>:</td>
+                    <td>
+                        <input type="text" name="totalBayar" value="0" readonly>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="3" style="text-align: center;">
+                        <input type="button" value="TAMPILKAN" onclick="tampilkanNota()">
+                    </td>
+                </tr>
+            </table>
+        </form>
+    </div>
+
+    <div class="nota-section">
+        <h2>Nota Penjualan</h2>
+        <div id="nota-output">
+            </div>
+        <p>
+        <span style="font-weight: bold;">Syarat:</span>
+        </p>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Kode</th>
+                    <th>Nama</th>
+                    <th>Harga</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>B001</td><td>Buku</td><td>5000</td></tr>
+                <tr><td>B002</td><td>Penggaris</td><td>1500</td></tr>
+                <tr><td>B003</td><td>Pulpen</td><td>2000</td></tr>
+            </tbody>
+        </table>
+
+        <p>
+        <span style="font-weight: bold;">Persen Potongan:</span>
+        </p>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Jumlah Beli</th>
+                    <th>Persen Potongan</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>0 - 10</td><td>5%</td></tr>
+                <tr><td>11 - 20</td><td>10%</td></tr>
+                <tr><td>>21</td><td>15%</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        // Data master barang
+        const dataBarang = {
+            "B001": { nama: "Buku", harga: 5000 },
+            "B002": { nama: "Penggaris", harga: 1500 },
+            "B003": { nama: "Pulpen", harga: 2000 }
+        };
+
+        // Fungsi untuk mencari persen potongan
+        function getPersenPotongan(jumlahBeli) {
+            if (jumlahBeli >= 0 && jumlahBeli <= 10) {
+                return 0.05; // 5%
+            } else if (jumlahBeli >= 11 && jumlahBeli <= 20) {
+                return 0.10; // 10%
+            } else if (jumlahBeli > 21) {
+                return 0.15; // 15%
+            }
+            return 0; // Default jika jumlah beli 0 atau tidak valid
+        }
+
+        // Fungsi format angka mata uang
+        function formatRupiah(angka) {
+            return new Intl.NumberFormat('id-ID').format(angka);
+        }
+
+        // Fungsi utama untuk menghitung semua nilai
+        function hitungSemua() {
+            const form = document.formJual;
+
+            const kode = form.kode.value;
+            const jumlahBeli = parseInt(form.jumlahBeli.value) || 0;
+
+            // 1. Pengisian Nama Barang dan Harga Otomatis
+            let harga = 0;
+            let namaBarang = "";
+
+            if (kode in dataBarang) {
+                namaBarang = dataBarang[kode].nama;
+                harga = dataBarang[kode].harga;
+            }
+
+            form.namaBarang.value = namaBarang;
+            form.harga.value = harga ? formatRupiah(harga) : '';
+
+            // 2. Perhitungan Jumlah Bayar
+            // Jumlah Bayar = Harga * Jumlah Beli
+            const jumlahBayar = harga * jumlahBeli;
+            form.jumlahBayar.value = formatRupiah(jumlahBayar);
+
+            // 3. Perhitungan Potongan
+            const persenPotongan = getPersenPotongan(jumlahBeli);
+            // Potongan = persen potongan * Jumlah Bayar
+            const nilaiPotongan = persenPotongan * jumlahBayar;
+            
+            form.persenPotongan.value = (persenPotongan * 100).toFixed(0); // Tampilkan 5, 10, atau 15
+            form.nilaiPotongan.value = formatRupiah(nilaiPotongan);
+
+            // 4. Perhitungan Total Bayar
+            // Total Bayar = Jumlah Bayar - Potongan
+            const totalBayar = jumlahBayar - nilaiPotongan;
+            form.totalBayar.value = formatRupiah(totalBayar);
+            
+            // Sembunyikan nota ketika ada perubahan pada form
+            document.getElementById('nota-output').style.display = 'none';
+        }
+        
+        // Fungsi untuk menampilkan nota
+        function tampilkanNota() {
+            const form = document.formJual;
+            
+            const kode = form.kode.value;
+            const namaBarang = form.namaBarang.value;
+            const harga = form.harga.value;
+            const jumlahBeli = form.jumlahBeli.value;
+            const jumlahBayar = form.jumlahBayar.value;
+            const persenPotongan = form.persenPotongan.value;
+            const nilaiPotongan = form.nilaiPotongan.value;
+            const totalBayar = form.totalBayar.value;
+
+            if (!kode || !namaBarang || parseInt(jumlahBeli) <= 0) {
+                alert("Mohon lengkapi Kode dan Jumlah Beli!");
+                return;
+            }
+
+            const nota = `
+Nota Penjualan
+----------------------------------
+Kode Barang    = ${kode}
+Nama Barang    = ${namaBarang}
+Harga          = ${harga}
+Jumlah Beli    = ${jumlahBeli}
+----------------------------------
+Jumlah Bayar   = ${jumlahBayar}
+Potongan ${persenPotongan}%   = ${nilaiPotongan}
+Total Bayar    = ${totalBayar}
+----------------------------------
+`;
+            
+            const notaOutput = document.getElementById('nota-output');
+            notaOutput.textContent = nota.trim();
+            notaOutput.style.display = 'block'; // Tampilkan nota
+        }
+
+        // Panggil hitungSemua saat halaman pertama dimuat untuk inisialisasi
+        window.onload = hitungSemua;
+    </script>
+
+</body>
+</html>

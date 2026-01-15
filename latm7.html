@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Paradise</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="bg-primary text-white text-center py-5">
+        <h1 class="display-4 fw-bold">Hotel Paradise</h1>
+        <p class="lead">Pengalaman Menginap Luar Biasa</p>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#"><i class="fas fa-hotel"></i> Hotel Paradise</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Kamar</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Fasilitas</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#">Petualangan Alam</a></li>
+                            <li class="dropdown-item dropdown-toggle">
+                                <a class="dropdown-link" href="#">Kolam Renang</a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="#">Sumber Air Panas</a></li>
+                                    <li><a class="dropdown-item" href="#">Reguler</a></li>
+                                    <li><a class="dropdown-item" href="#">Premium</a></li>
+                                    <li><a class="dropdown-item" href="#">Kolam Anak & Dewasa</a></li>
+                                </ul>
+                            </li>
+                            <li><a class="dropdown-item" href="#">Pusat Kebugaran</a></li>
+                            <li><a class="dropdown-item" href="#">Ruang Rapat</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="#">Pesan Sekarang</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container-fluid py-5">
+        <div class="row">
+            <!-- Leftbar Video -->
+            <div class="col-lg-3">
+                <div class="card sticky-top" style="top:20px;">
+                    <div class="card-header"><h5><i class="fas fa-video"></i> Promo Video</h5></div>
+                    <div class="card-body">
+                        <video class="img-fluid rounded" controls>
+                            <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                </div>
+            </div>
+            <!-- Konten Foto -->
+            <div class="col-lg-9">
+                <h2>Galeri Foto Hotel</h2>
+                <div class="row g-4">
+                    <div class="col-md-4"><img src="https://via.placeholder.com/400x300/007bff/ffffff?text=Kamar+Suite" class="img-fluid rounded shadow" alt="Kamar"></div>
+                    <div class="col-md-4"><img src="https://via.placeholder.com/400x300/28a745/ffffff?text=Kolam+Renang" class="img-fluid rounded shadow" alt="Kolam"></div>
+                    <div class="col-md-4"><img src="https://via.placeholder.com/400x300/dc3545/ffffff?text+Fasilitas+Gym" class="img-fluid rounded shadow" alt="Gym"></div>
+                    <div class="col-md-4"><img src="https://via.placeholder.com/400x300/ffc107/000000?text=Petualangan+Alam" class="img-fluid rounded shadow" alt="Alam"></div>
+                    <div class="col-md-4"><img src="https://via.placeholder.com/400x300/17a2b8/ffffff?text=Ruang+Rapat" class="img-fluid rounded shadow" alt="Rapat"></div>
+                    <div class="col-md-4"><img src="https://via.placeholder.com/400x300/6f42c1/ffffff?text=Spa+Air+Panah" class="img-fluid rounded shadow" alt="Spa"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6"><h5>Hotel Paradise</h5><p>Jl. Pantai No.123, Bali. Tel: 081-234-5678</p></div>
+                <div class="col-md-6 text-md-end">
+                    <a href="#" class="text-white me-3"><i class="fab fa-facebook"></i></a>
+                    <a href="#" class="text-white me-3"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="text-white"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            <hr class="my-3">
+            <p class="text-center mb-0">&copy; 2025 Hotel Paradise. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
